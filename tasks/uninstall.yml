@@ -43,6 +43,7 @@
               {{ influxdb_container_network }}
           register: influxdb_network_deletion_result
           changed_when: influxdb_container_network in influxdb_network_deletion_result.stdout
+          failed_when: influxdb_network_deletion_result.rc != 0 and 'not found' not in influxdb_network_deletion_result.stderr
 
     - name: Ensure InfluxDB path does not exist
       ansible.builtin.file:
