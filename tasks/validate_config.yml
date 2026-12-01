@@ -24,6 +24,13 @@
     - influxdb_uid
     - influxdb_gid
 
+- name: Fail if InfluxDB architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ influxdb_architecture }}`) which is not currently supported.
+      This InfluxDB role also does not support self-building yet, so it's not possible to make use of it.
+  when: "influxdb_architecture not in ['amd64', 'arm64']"
+
 - name: Fail when not all initial settings are missing
   ansible.builtin.fail:
     msg: >-

@@ -19,6 +19,8 @@ influxdb_data_path: "{{ influxdb_base_path }}/data"
 # renovate: datasource=docker depName=library/influxdb versioning=semver
 influxdb_version: 2.10.1
 
+influxdb_architecture: amd64
+
 influxdb_uid: ""
 influxdb_gid: ""
 
