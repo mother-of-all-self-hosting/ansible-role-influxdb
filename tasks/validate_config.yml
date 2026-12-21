@@ -14,6 +14,8 @@
     - { "old": "influxdb_environment_variables_extension", "new": "influxdb_environment_variables_additional_variables" }
     - { "old": "influxdb_http_header_content_permission_policy", "new": "influxdb_http_header_permissions_policy" }
     - { "old": "influxdb_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "influxdb_http_header_xss_protection", "new": "<removed> (deprecated; use influxdb_http_header_content_security_policy instead)" }
+    - { "old": "influxdb_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required InfluxDB settings not defined
   ansible.builtin.fail:
